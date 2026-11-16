@@ -46,6 +46,7 @@ NNN_설명.sql
 | 023_virtual_filters_maxhold.sql | virtual_accounts에 Engine B 종목 필터(시총·거래대금)·max_hold_days 컬럼 추가 | 미기록 |
 | 024_widen_stock_code.sql | stock_code 컬럼을 VARCHAR(12)로 확장 (2026-07-30 저장 실패 수정) | 미기록 |
 | 025_query_indexes.sql | stock_ohlcv(trade_date), virtual_trades(account_id, traded_at DESC) 인덱스 추가 (v2.0.0) | 2026-11-12 |
+| 026_revoke_client_table_privileges.sql | anon·authenticated의 public 테이블·시퀀스 권한 회수 (PostgreSQL 2026-11 RLS 우회 취약점 완화) | **미적용** — Dashboard에서 수동 실행 필요 |
 
 > 적용일 `-`/`미기록`은 적용 여부를 이 저장소에서 확인할 수 없다는 뜻이다(Supabase 직접 DB 연결 차단). 코드가 해당 컬럼을 이미 사용 중이면 적용된 것으로 본다.
 
