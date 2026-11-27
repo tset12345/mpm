@@ -132,6 +132,7 @@
 - **Supabase 1,000행 상한(확인):** 최근 70일 `stock_ohlcv` 5,131행 중 1,000행만 돌아와 `/market/adr`이 8/12~8/19 5일치로만 계산됐다. 수정 후 44개 지점. 같은 조회를 쓰는 추천 알고리즘(`recommendations.py`)과 섹터 주도주(`sector_leader.py`)의 점수도 최근 시세가 빠진 채 계산됐을 가능성이 높다(추정). **배포 후 추천·섹터 주도주를 한 번 재생성해 점수가 달라지는지 확인할 것.**
 - **PyJWT 2.13.0 취약점 14건(확인):** 인증 경로(`jwt.decode`, JWK 파싱)에 영향. 2.15.0으로 해결.
 - **Starlette 0.47.2 취약점 6건(확인):** 수정이 0.49.1(Range 헤더 DoS) 또는 1.x에 있다. FastAPI 0.118.3이 Starlette <0.49로 묶어 두므로 FastAPI 상향이 선행되어야 한다. 이 앱은 `FileResponse`·`StaticFiles`를 쓰지 않아 실제 노출은 제한적이다(추정).
+  - **2026-11-27 해소:** FastAPI 0.165.0, Starlette 1.10.0으로 올려 `pip-audit` 0건이다. 코드 수정은 없었다.
 - **Next 14.2.35에도 critical 1건 남음(확인):** 수정은 16.x(메이저). Server Actions·Image Optimizer 사용 여부를 확인한 뒤 F1 단계에서 판단한다.
   - **2026-11-12 해소:** 16.x 대신 15.5.29(+React 19)로 올려 critical 0건. next/image·Server Actions는 쓰지 않는다.
 
@@ -146,7 +147,7 @@
 | Engine B `time_limit_stop` | 주석은 "5봉"인데 `holding_bars`는 달력일 차이(`virtual_trading.py:628`). 주말 포함으로 3거래일에 발동할 수 있다 | G1 |
 | ESLint 미설정 | `next lint`가 대화형 설정을 요구해 CI에 넣지 못했다 | F1 |
 | `tsconfig.tsbuildinfo` 추적 | 빌드 산출물이 git에 올라 매번 변경으로 잡힌다 | A1 |
-| Starlette/FastAPI 상향 | 위 취약점 해소 | D1 선행 |
+| Starlette/FastAPI 상향 (완료) | 2026-11-27 완료(FastAPI 0.165.0, Starlette 1.10.0) | D1 선행 |
 
 ---
 

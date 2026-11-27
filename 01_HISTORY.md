@@ -124,3 +124,4 @@ v1.0.0(`4103060`) 태그 이후 `release/v2.0.0` 브랜치에서 진행. 계획�
 | Phase 8 | 레이트리밋·캐시는 프로세스 메모리 유지 | 현재 단일 인스턴스. 다중 인스턴스는 Redis(E1) 단계에서 |
 | Phase 7 | Starlette 1.x·Next 16.x 메이저 업그레이드는 보류 | FastAPI 0.118이 Starlette <0.49로 고정, Next는 App Router 전반 영향. 별도 항목으로 분리 |
 | 보안 패치 | Next 15.5.29 + React 19로 메이저 업그레이드 (16.x 아님) | Next 14 계열 지원 종료로 14.2.35에 critical이 남음. 15.5.29에서 critical 0건이고 App Router 변경 범위가 작음(`params` 1곳) |
+| 보안 패치 | FastAPI 0.165.0 + Starlette 1.10.0으로 상향 (최소 상향 0.133.1이 아님) | Starlette 1.3.1 이상이어야 취약점 6건이 해소된다. 0.133.1도 테스트는 통과했지만 Starlette 1.0 정식판보다 먼저 나온 버전이라 공식 지원 조합이 아니다. 0.165.0은 Starlette 1.6 이상을 요구하는 공식 조합이다 |

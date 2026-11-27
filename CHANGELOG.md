@@ -4,6 +4,14 @@
 
 ## [Unreleased] — v2.0.0 (브랜치 `release/v2.0.0`)
 
+### 보안 패치: FastAPI·Starlette 상향 (2026-11-27)
+
+- 보안: FastAPI 0.118.3→0.165.0, Starlette 0.47.2→1.10.0. Starlette 취약점 6건(Host 헤더 URL 재구성, urlencoded 폼 한도 무시, Range 헤더 DoS 등)을 해소했다. `pip-audit` 결과는 0건이다
+- 변경 없음: 앱은 `lifespan`과 `@app.middleware("http")`만 써서 Starlette 1.0에서 제거된 API(`on_event`, `on_startup` 등)의 영향을 받지 않는다
+- 테스트: `conftest.py`에서 `API_DOCS_ENABLED=false`를 고정했다. 로컬 `.env`가 API 문서를 켜 두면 `test_api_docs_closed_by_default`가 실패하던 문제다
+- 검증: 백엔드 테스트 187개 통과, 로컬 8000 서버 재시작 후 헬스체크·추천·시장 지표·가상계좌 조회 200 응답 확인
+- 참고: 테스트 실행 시 `starlette.testclient`가 `httpx` 대신 `httpx2`를 권하는 경고가 1건 나온다. 동작에는 영향이 없다
+
 ### 화면 버전 표시 (2026-11-12)
 
 - 추가: 상단 메뉴 오른쪽에 프론트엔드 버전과 빌드 커밋 표시(`v2.0.0-dev · abc1234`). 버전은 `package.json`, 커밋은 Vercel 빌드 커밋(로컬은 git)에서 빌드 시 주입. 좁은 화면에서는 숨김

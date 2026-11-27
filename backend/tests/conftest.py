@@ -15,6 +15,8 @@ os.environ["GUEST_API_KEY"] = "guest-test-key"
 os.environ["ENABLE_SCHEDULER"] = "false"
 os.environ["ENABLE_INTRADAY"] = "false"
 os.environ["ENABLE_TELEGRAM"] = "false"
+# 로컬 .env가 API 문서를 켜 두어도 테스트는 운영과 같은 기본값(닫힘)으로 돈다
+os.environ["API_DOCS_ENABLED"] = "false"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
